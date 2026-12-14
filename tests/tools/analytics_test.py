@@ -18,58 +18,114 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from ads_mcp.tools import analytics
-from ads_mcp.tools.analytics import _build_filter_expression, _normalize_property_id
+from ads_mcp.tools.analytics import (
+    _build_filter_expression,
+    _normalize_property_id,
+)
 
 
 class TestNormalizePropertyId(unittest.TestCase):
     def test_adds_prefix_when_missing(self):
-        self.assertEqual(_normalize_property_id("123456789"), "properties/123456789")
+        self.assertEqual(
+            _normalize_property_id("123456789"), "properties/123456789"
+        )
 
     def test_leaves_prefix_intact(self):
-        self.assertEqual(_normalize_property_id("properties/123456789"), "properties/123456789")
+        self.assertEqual(
+            _normalize_property_id("properties/123456789"),
+            "properties/123456789",
+        )
 
 
 class TestBuildFilterExpression(unittest.TestCase):
     def test_exact_string_filter(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"field": "sessionMedium", "match": "EXACT", "value": "cpc"})
+
+        fe = _build_filter_expression(
+            {"field": "sessionMedium", "match": "EXACT", "value": "cpc"}
+        )
         self.assertIsInstance(fe, FilterExpression)
         self.assertEqual(fe.filter.field_name, "sessionMedium")
         self.assertEqual(fe.filter.string_filter.value, "cpc")
 
     def test_in_list_filter(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"field": "sessionSource", "match": "IN_LIST", "values": ["google", "facebook"]})
+
+        fe = _build_filter_expression(
+            {
+                "field": "sessionSource",
+                "match": "IN_LIST",
+                "values": ["google", "facebook"],
+            }
+        )
         self.assertIsInstance(fe, FilterExpression)
         self.assertIn("google", list(fe.filter.in_list_filter.values))
 
     def test_numeric_greater_than(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"field": "sessions", "match": "GREATER_THAN", "value": 100})
+
+        fe = _build_filter_expression(
+            {"field": "sessions", "match": "GREATER_THAN", "value": 100}
+        )
         self.assertIsInstance(fe, FilterExpression)
         self.assertEqual(fe.filter.field_name, "sessions")
         self.assertEqual(fe.filter.numeric_filter.value.int64_value, 100)
 
     def test_and_filter(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"and": [
-            {"field": "sessionMedium", "match": "EXACT", "value": "cpc"},
-            {"field": "sessionSource", "match": "EXACT", "value": "google"},
-        ]})
+
+        fe = _build_filter_expression(
+            {
+                "and": [
+                    {
+                        "field": "sessionMedium",
+                        "match": "EXACT",
+                        "value": "cpc",
+                    },
+                    {
+                        "field": "sessionSource",
+                        "match": "EXACT",
+                        "value": "google",
+                    },
+                ]
+            }
+        )
         self.assertIsInstance(fe, FilterExpression)
         self.assertEqual(len(fe.and_group.expressions), 2)
 
     def test_or_filter(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"or": [
-            {"field": "deviceCategory", "match": "EXACT", "value": "mobile"},
-            {"field": "deviceCategory", "match": "EXACT", "value": "tablet"},
-        ]})
+
+        fe = _build_filter_expression(
+            {
+                "or": [
+                    {
+                        "field": "deviceCategory",
+                        "match": "EXACT",
+                        "value": "mobile",
+                    },
+                    {
+                        "field": "deviceCategory",
+                        "match": "EXACT",
+                        "value": "tablet",
+                    },
+                ]
+            }
+        )
         self.assertEqual(len(fe.or_group.expressions), 2)
 
     def test_not_filter(self):
         from google.analytics.data_v1beta.types import FilterExpression
-        fe = _build_filter_expression({"not": {"field": "sessionMedium", "match": "EXACT", "value": "organic"}})
+
+        fe = _build_filter_expression(
+            {
+                "not": {
+                    "field": "sessionMedium",
+                    "match": "EXACT",
+                    "value": "organic",
+                }
+            }
+        )
         self.assertIsInstance(fe.not_expression, FilterExpression)
 
 
@@ -86,7 +142,9 @@ class TestListGa4Properties(unittest.TestCase):
         prop.property = "properties/999"
         prop.display_name = "My Property"
         summary.property_summaries = [prop]
-        mock_client.list_account_summaries.return_value.account_summaries = [summary]
+        mock_client.list_account_summaries.return_value.account_summaries = [
+            summary
+        ]
 
         results = analytics.list_ga4_properties()
 
@@ -104,7 +162,9 @@ class TestRunGa4Report(unittest.TestCase):
 
     def _make_mock_response(self, dim_names, metric_names, row_data):
         response = MagicMock()
-        response.dimension_headers = [self._make_mock_header(n) for n in dim_names]
+        response.dimension_headers = [
+            self._make_mock_header(n) for n in dim_names
+        ]
         mh_list = []
         for n in metric_names:
             h = MagicMock()
@@ -147,7 +207,10 @@ class TestRunGa4Report(unittest.TestCase):
         )
 
         self.assertEqual(result["row_count"], 2)
-        self.assertEqual(result["rows"][0]["dimensions"]["sessionDefaultChannelGroup"], "Paid Search")
+        self.assertEqual(
+            result["rows"][0]["dimensions"]["sessionDefaultChannelGroup"],
+            "Paid Search",
+        )
         self.assertEqual(result["rows"][0]["metrics"]["sessions"], 1523)
         self.assertEqual(result["metadata"]["currency_code"], "UAH")
         self.assertFalse(result["metadata"]["data_loss_from_other_row"])
@@ -167,7 +230,11 @@ class TestRunGa4Report(unittest.TestCase):
             dimensions=["landingPage"],
             metrics=["sessions"],
             date_ranges=[{"start_date": "30daysAgo", "end_date": "today"}],
-            metric_filter={"field": "sessions", "match": "GREATER_THAN", "value": 50},
+            metric_filter={
+                "field": "sessions",
+                "match": "GREATER_THAN",
+                "value": 50,
+            },
         )
 
         call_args = mock_client.run_report.call_args
@@ -180,7 +247,9 @@ class TestRunGa4Report(unittest.TestCase):
         mock_get_client.return_value = mock_client
         response = MagicMock()
         response.dimension_headers = [MagicMock(name="sessionSource")]
-        response.metric_headers = [MagicMock(name="sessions", type_=MagicMock(name="TYPE_INTEGER"))]
+        response.metric_headers = [
+            MagicMock(name="sessions", type_=MagicMock(name="TYPE_INTEGER"))
+        ]
         response.rows = None
         response.row_count = 0
         response.metadata = MagicMock()
@@ -203,6 +272,7 @@ class TestBatchRunGa4Reports(unittest.TestCase):
     @patch("ads_mcp.utils.get_ga4_data_client")
     def test_batch_too_many_reports(self, mock_get_client):
         from fastmcp.exceptions import ToolError
+
         with self.assertRaises(ToolError) as ctx:
             analytics.batch_run_ga4_reports(
                 property_id="123456789",

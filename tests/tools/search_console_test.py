@@ -28,7 +28,10 @@ class TestSearchConsole(unittest.TestCase):
         mock_get_service.return_value = mock_service
         mock_service.sites().list().execute.return_value = {
             "siteEntry": [
-                {"siteUrl": "sc-domain:example.com", "permissionLevel": "siteOwner"}
+                {
+                    "siteUrl": "sc-domain:example.com",
+                    "permissionLevel": "siteOwner",
+                }
             ]
         }
 
@@ -83,7 +86,9 @@ class TestSearchConsole(unittest.TestCase):
     def test_query_search_analytics_custom_dimensions(self, mock_get_service):
         mock_service = MagicMock()
         mock_get_service.return_value = mock_service
-        mock_service.searchanalytics().query().execute.return_value = {"rows": []}
+        mock_service.searchanalytics().query().execute.return_value = {
+            "rows": []
+        }
 
         search_console.query_search_analytics(
             site_url="sc-domain:example.com",
@@ -106,14 +111,19 @@ class TestSearchConsole(unittest.TestCase):
             "inspectionResultLink": "https://search.google.com/...",
             "indexStatusResult": {"coverageState": "Submitted and indexed"},
         }
-        mock_service.urlInspection().index().inspect().execute.return_value = expected
+        mock_service.urlInspection().index().inspect().execute.return_value = (
+            expected
+        )
 
         result = search_console.inspect_url(
             site_url="sc-domain:example.com",
             inspection_url="https://example.com/page",
         )
 
-        self.assertEqual(result["indexStatusResult"]["coverageState"], "Submitted and indexed")
+        self.assertEqual(
+            result["indexStatusResult"]["coverageState"],
+            "Submitted and indexed",
+        )
 
         call_kwargs = mock_service.urlInspection().index().inspect.call_args
         body = call_kwargs[1]["body"]

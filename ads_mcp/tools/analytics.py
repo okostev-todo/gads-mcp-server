@@ -37,15 +37,24 @@ def _parse_metric_value(v) -> Any:
 
 def _serialize_row(row, dim_names: List[str], metric_names: List[str]) -> Dict:
     return {
-        "dimensions": {dim_names[i]: row.dimension_values[i].value for i in range(len(dim_names))},
-        "metrics": {metric_names[i]: _parse_metric_value(row.metric_values[i]) for i in range(len(metric_names))},
+        "dimensions": {
+            dim_names[i]: row.dimension_values[i].value
+            for i in range(len(dim_names))
+        },
+        "metrics": {
+            metric_names[i]: _parse_metric_value(row.metric_values[i])
+            for i in range(len(metric_names))
+        },
     }
 
 
 def _serialize_report_response(response) -> Dict[str, Any]:
     dim_names = [h.name for h in response.dimension_headers]
     metric_names = [h.name for h in response.metric_headers]
-    rows = [_serialize_row(r, dim_names, metric_names) for r in (response.rows or [])]
+    rows = [
+        _serialize_row(r, dim_names, metric_names)
+        for r in (response.rows or [])
+    ]
 
     result: Dict[str, Any] = {
         "dimension_headers": dim_names,
@@ -61,7 +70,9 @@ def _serialize_report_response(response) -> Dict[str, Any]:
     if response.metadata:
         meta["currency_code"] = response.metadata.currency_code
         meta["time_zone"] = response.metadata.time_zone
-        meta["data_loss_from_other_row"] = response.metadata.data_loss_from_other_row
+        meta["data_loss_from_other_row"] = (
+            response.metadata.data_loss_from_other_row
+        )
     result["metadata"] = meta
     return result
 
@@ -113,7 +124,9 @@ def _build_filter_expression(f: Dict) -> Any:
             )
         )
     if "not" in f:
-        return FilterExpression(not_expression=_build_filter_expression(f["not"]))
+        return FilterExpression(
+            not_expression=_build_filter_expression(f["not"])
+        )
 
     field = f["field"]
     match = f.get("match", "EXACT")
@@ -172,7 +185,10 @@ def _build_run_report_request(
         property=_normalize_property_id(property_id),
         dimensions=[Dimension(name=d) for d in dimensions],
         metrics=[Metric(name=m) for m in metrics],
-        date_ranges=[DateRange(start_date=r["start_date"], end_date=r["end_date"]) for r in date_ranges],
+        date_ranges=[
+            DateRange(start_date=r["start_date"], end_date=r["end_date"])
+            for r in date_ranges
+        ],
         limit=limit,
         offset=offset,
         keep_empty_rows=keep_empty_rows,
@@ -187,15 +203,21 @@ def _build_run_report_request(
         obs = []
         for ob in order_bys:
             if "metric" in ob:
-                obs.append(OrderBy(
-                    metric=OrderBy.MetricOrderBy(metric_name=ob["metric"]),
-                    desc=ob.get("desc", False),
-                ))
+                obs.append(
+                    OrderBy(
+                        metric=OrderBy.MetricOrderBy(metric_name=ob["metric"]),
+                        desc=ob.get("desc", False),
+                    )
+                )
             elif "dimension" in ob:
-                obs.append(OrderBy(
-                    dimension=OrderBy.DimensionOrderBy(dimension_name=ob["dimension"]),
-                    desc=ob.get("desc", False),
-                ))
+                obs.append(
+                    OrderBy(
+                        dimension=OrderBy.DimensionOrderBy(
+                            dimension_name=ob["dimension"]
+                        ),
+                        desc=ob.get("desc", False),
+                    )
+                )
         request.order_bys = obs
 
     return request
@@ -214,12 +236,14 @@ def list_ga4_properties() -> List[Dict[str, Any]]:
         for summary in client.list_account_summaries().account_summaries:
             account_id = summary.account.split("/")[-1]
             for prop in summary.property_summaries:
-                results.append({
-                    "account_id": account_id,
-                    "account_name": summary.display_name,
-                    "property_id": prop.property,
-                    "property_name": prop.display_name,
-                })
+                results.append(
+                    {
+                        "account_id": account_id,
+                        "account_name": summary.display_name,
+                        "property_id": prop.property,
+                        "property_name": prop.display_name,
+                    }
+                )
         return results
     except Exception as ex:
         raise ToolError(f"GA4 Admin API Error: {ex}") from ex
@@ -241,6 +265,7 @@ def get_ga4_metadata(property_id: str) -> Dict[str, Any]:
     """
     try:
         from google.analytics.data_v1beta.types import GetMetadataRequest
+
         client = utils.get_ga4_data_client()
         meta = client.get_metadata(
             request=GetMetadataRequest(
@@ -366,6 +391,7 @@ def run_ga4_realtime_report(
             Dimension,
             Metric,
         )
+
         client = utils.get_ga4_data_client()
         request = RunRealtimeReportRequest(
             property=_normalize_property_id(property_id),
@@ -374,7 +400,9 @@ def run_ga4_realtime_report(
             limit=limit,
         )
         if dimension_filter:
-            request.dimension_filter = _build_filter_expression(dimension_filter)
+            request.dimension_filter = _build_filter_expression(
+                dimension_filter
+            )
 
         response = client.run_realtime_report(request=request)
 
@@ -383,7 +411,10 @@ def run_ga4_realtime_report(
         return {
             "dimension_headers": dim_names,
             "metric_headers": [h.name for h in response.metric_headers],
-            "rows": [_serialize_row(r, dim_names, metric_names) for r in (response.rows or [])],
+            "rows": [
+                _serialize_row(r, dim_names, metric_names)
+                for r in (response.rows or [])
+            ],
             "row_count": response.row_count,
         }
     except Exception as ex:
@@ -412,7 +443,9 @@ def batch_run_ga4_reports(
         same structure as run_ga4_report output.
     """
     if len(reports) > 5:
-        raise ToolError("batch_run_ga4_reports supports at most 5 reports per call.")
+        raise ToolError(
+            "batch_run_ga4_reports supports at most 5 reports per call."
+        )
     try:
         from google.analytics.data_v1beta.types import BatchRunReportsRequest
 
