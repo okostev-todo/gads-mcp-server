@@ -324,63 +324,61 @@ The final file will look like this:
 
 The `mcpServers` block format is the same across all MCP clients. Add the configuration shown above to the appropriate settings file for your client (e.g., `~/.claude/settings.json` for Claude Code, `.cursor/mcp.json` for Cursor, `.vscode/mcp.json` for VS Code with Copilot).
 
-## Deployment to Google Cloud Platform
+## Deployment (Hetzner VPS)
 
-Instead of hosting this MCP server locally, you can host it on Google Cloud Run or on any other cloud-based infrastructure. This is useful if you want to share the server across different agents or run it as a web service.
+Production runs on the Hetzner VPS in the shared `/srv/mcp` Docker Compose
+stack, behind Caddy, as the `google-ads-mcp` service. It is no longer deployed
+to Google Cloud Run. The compose file, Caddyfile, deploy script and the full
+migration log live outside this repo, in `Projects/hetzner-migration`
+(`PLAN.md`, `compose/`).
 
-Note that this only supports authentication with an OAuth Client ID and Client Secret pair through the OAuth proxy (Option #1 above).
+How the service is set up there:
 
-### Prerequisites
+- The image is built on the server from this repo's `Dockerfile`; there is no
+  image registry.
+- Dependencies are not pinned to exact versions, so every rebuild installs the
+  newest `google-ads`, `fastmcp` and `mcp` that `pyproject.toml` allows. Check
+  what the running container has before a rebuild:
+  `docker compose exec google-ads-mcp pip freeze`.
+- OAuth proxy state is kept in the `google_ads_data` volume
+  (`FASTMCP_HOME=/data/fastmcp`), so it survives rebuilds and restarts.
+- Environment variables come from `/srv/mcp/.env` through
+  `docker-compose.yml`: `GOOGLE_PROJECT_ID`, `GOOGLE_ADS_DEVELOPER_TOKEN`,
+  `GOOGLE_ADS_LOGIN_CUSTOMER_ID`, `GOOGLE_ADS_MCP_OAUTH_CLIENT_ID`,
+  `GOOGLE_ADS_MCP_OAUTH_CLIENT_SECRET`, `GOOGLE_ADS_MCP_REGISTERED_CLIENT_ID`,
+  `GOOGLE_ADS_MCP_STATIC_TOKEN`, `GOOGLE_ADS_MCP_BASE_URL` (the public
+  `https://` host) and `FASTMCP_HOST=0.0.0.0`.
+- `GOOGLE_APPLICATION_CREDENTIALS` points at the `authorized_user` JSON mounted
+  read-only from `/srv/mcp/secrets/`; it is used for static-token clients.
 
-1.  A Google Cloud project.
-2.  The `gcloud` CLI installed, authenticated, and active project set.
+### Deploying a change
+
+1.  Commit. The deploy script ships `git archive HEAD`, so uncommitted and
+    untracked files do not reach the server, and the target folder is wiped
+    first.
+2.  From `Projects/hetzner-migration/compose`, copy the source to the server:
     ```shell
-    gcloud config set project YOUR_PROJECT_ID
+    ./deploy-src.sh google-ads-mcp /path/to/this/repo
     ```
-
-### Step 1: Build and Push Docker Image
-
-You can use Cloud Build to build and push the image to Artifact Registry without needing Docker installed locally.
-
-1.  Create a repository in Artifact Registry:
+3.  On the VPS, rebuild and restart only this service:
     ```shell
-    gcloud artifacts repositories create mcp-servers --repository-format=docker --location=us-central1
+    cd /srv/mcp && docker compose build google-ads-mcp && docker compose up -d google-ads-mcp
     ```
-2.  Build and submit the image:
-    ```shell
-    gcloud builds submit --tag us-central1-docker.pkg.dev/YOUR_PROJECT_ID/mcp-servers/google-ads-mcp:latest .
-    ```
-    Replace `YOUR_PROJECT_ID` with your Google Cloud project ID.
+4.  Check it: `docker compose ps google-ads-mcp`, then call a read-only tool
+    (for example `list_accessible_customers`) from a connected client.
 
-### Step 2: Deploy to Google Cloud Run
+To roll back, run `deploy-src.sh` again with the previous commit as the third
+argument and rebuild.
 
-Make sure to set the required environment variables:
+### MCP client configuration
 
-- `GOOGLE_PROJECT_ID`: Your Google Cloud project ID.
-- `GOOGLE_ADS_DEVELOPER_TOKEN`: The developer token you want the MCP server to use (see above).
-- `GOOGLE_ADS_MCP_OAUTH_CLIENT_ID`: The OAuth Client ID you want the MCP server to use.
-- `GOOGLE_ADS_MCP_OAUTH_CLIENT_SECRET`: The OAuth Client secret you want the MCP server to use.
-- `GOOGLE_ADS_MCP_BASE_URL`: The base URL where your MCP server is accessible: this will be automatically assigned by Google Cloud Run after your first deployment. You can update the environment variables after deployment. 
-- `FASTMCP_HOST`: Set this to `0.0.0.0` to allow FastMCP to accept connections from all IP addresses.
-
-```shell
-gcloud run deploy google-ads-mcp \
-  --image us-central1-docker.pkg.dev/YOUR_PROJECT_ID/mcp-servers/google-ads-mcp:latest \
-  --platform managed \
-  --region us-central1 \
-  --allow-unauthenticated \
-  --set-env-vars="GOOGLE_PROJECT_ID=YOUR_PROJECT_ID,GOOGLE_ADS_DEVELOPER_TOKEN=YOUR_DEVELOPER_TOKEN,GOOGLE_ADS_MCP_OAUTH_CLIENT_ID=YOUR_CLIENT_ID,GOOGLE_ADS_MCP_OAUTH_CLIENT_SECRET=YOUR_CLIENT_SECRET,GOOGLE_ADS_MCP_BASE_URL=YOUR_BASE_URL,FASTMCP_HOST=0.0.0.0"
-```
-
-### Step 3: Configure MCP Client
-
-Once deployed, update your MCP client configuration (e.g., `~/.gemini/settings.json`) to use the Cloud Run URL.
+Point the client at the public host of the service:
 
 ```json
 {
   "mcpServers": {
     "google-ads-mcp": {
-      "httpUrl": "https://your-cloud-run-url.a.run.app/mcp"
+      "httpUrl": "https://YOUR_HOST/mcp"
     }
   }
 }

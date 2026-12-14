@@ -73,11 +73,12 @@ CLAUDE_REDIRECT_URI_PATTERN = "https://claude.ai/api/mcp/*"
 def synthesize_registered_client(client_id: str, scope: str):
     """Builds an in-memory OAuth client for an already-registered client_id.
 
-    Cloud Run gives each revision a fresh filesystem, so a client registered
-    through DCR is lost on redeploy and Claude.ai then fails to authenticate
-    with a client_id the server no longer recognizes. Rebuilding that client
-    from configuration keeps the known client_id valid across revisions, which
-    mirrors what OAuthProxy already does for the upstream client_id.
+    A client registered through DCR lives in FastMCP's on-disk store, so it is
+    lost whenever that store is (a rebuilt container without the /data volume,
+    as used to happen on every Cloud Run revision) and Claude.ai then fails to
+    authenticate with a client_id the server no longer recognizes. Rebuilding
+    that client from configuration keeps the known client_id valid regardless,
+    which mirrors what OAuthProxy already does for the upstream client_id.
     """
     from fastmcp.server.auth.oauth_proxy.models import ProxyDCRClient
     from pydantic import AnyUrl

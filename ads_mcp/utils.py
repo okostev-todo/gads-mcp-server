@@ -65,7 +65,7 @@ def _create_credentials() -> google.auth.credentials.Credentials:
         return Credentials(token=token_obj.token)
 
     # Machine (static-token) clients and no-auth local runs: ADC.
-    # On Cloud Run this is the authorized_user JSON mounted via
+    # In the deployed container this is the authorized_user JSON mounted via
     # GOOGLE_APPLICATION_CREDENTIALS (refresh token with the adwords scope).
     credentials, _ = google.auth.default(
         scopes=[_ADS_SCOPE, _GSC_SCOPE] + _GTM_SCOPES

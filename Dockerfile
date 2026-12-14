@@ -14,7 +14,7 @@ COPY . .
 # We use --system to install into the system Python environment in the container
 RUN uv pip install --system .
 
-# Expose port 8080 (default for Cloud Run)
+# Expose port 8080 (the port Caddy proxies to on the VPS)
 EXPOSE 8080
 
 # Define the command to run the server
