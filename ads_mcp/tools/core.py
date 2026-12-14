@@ -32,8 +32,7 @@ def list_accessible_customers() -> List[str]:
     Use this tool first to discover available customer IDs if the user hasn't
     provided one. Most other tools require a valid customer ID as input.
 
-    Returns:
-        List[str]: A list of customer IDs.
+    The reply is a list of customer IDs as strings.
     """
     ga_service = utils.get_googleads_service("CustomerService")
     accessible_customers: ListAccessibleCustomersResponse = (

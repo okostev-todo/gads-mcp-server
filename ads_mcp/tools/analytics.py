@@ -205,9 +205,8 @@ def _build_run_report_request(
 def list_ga4_properties() -> List[Dict[str, Any]]:
     """Lists all GA4 accounts and properties the user has access to.
 
-    Returns:
-        List of dicts with keys: account_id, account_name, property_id,
-        property_name, time_zone, currency_code.
+    The reply is a list of dicts with keys: account_id, account_name,
+    property_id, property_name, time_zone, currency_code.
     """
     try:
         client = utils.get_ga4_admin_client()

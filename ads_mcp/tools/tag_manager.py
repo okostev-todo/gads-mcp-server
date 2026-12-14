@@ -84,9 +84,8 @@ def list_gtm_containers() -> List[Dict[str, Any]]:
     input. The container's publicId is the GTM-XXXXXXX id seen in the site's
     source code.
 
-    Returns:
-        List of account dicts, each with 'containers' holding that account's
-        containers (path, publicId, name, usageContext).
+    The reply is a list of account dicts, each with 'containers' holding
+    that account's containers (path, publicId, name, usageContext).
     """
     from googleapiclient.errors import HttpError
 

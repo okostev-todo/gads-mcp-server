@@ -69,7 +69,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Add Account Level Exclusions"
     },
     {
       "_meta": {
@@ -121,7 +122,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Add Asset Group Signals"
     },
     {
       "_meta": {
@@ -197,7 +199,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Add Campaign Exclusions"
     },
     {
       "_meta": {
@@ -254,7 +257,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Add Criteria To Shared Set"
     },
     {
       "_meta": {
@@ -314,7 +318,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Add Keywords To Ad Group"
     },
     {
       "_meta": {
@@ -374,7 +379,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Add Negative Keywords"
     },
     {
       "_meta": {
@@ -418,7 +424,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Attach Shared Set To Campaigns"
     },
     {
       "_meta": {
@@ -468,7 +475,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Batch Run Ga4 Reports"
     },
     {
       "_meta": {
@@ -522,7 +530,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Ad Group"
     },
     {
       "_meta": {
@@ -586,7 +595,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Campaign"
     },
     {
       "_meta": {
@@ -640,7 +650,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Campaign Budget"
     },
     {
       "_meta": {
@@ -729,7 +740,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Conversion Action"
     },
     {
       "_meta": {
@@ -766,7 +778,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Create Gtm Entity"
     },
     {
       "_meta": {
@@ -802,7 +815,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Create Gtm Version"
     },
     {
       "_meta": {
@@ -838,7 +852,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Create Gtm Workspace"
     },
     {
       "_meta": {
@@ -906,7 +921,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Responsive Search Ad"
     },
     {
       "_meta": {
@@ -955,7 +971,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Create Shared Exclusion List"
     },
     {
       "_meta": {
@@ -994,7 +1011,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Delete Gtm Entity"
     },
     {
       "_meta": {
@@ -1040,7 +1058,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Enable Gtm Built In Variables"
     },
     {
       "_meta": {
@@ -1117,7 +1136,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Generate Keyword Ideas"
     },
     {
       "_meta": {
@@ -1146,7 +1166,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Get Ga4 Metadata"
     },
     {
       "_meta": {
@@ -1180,7 +1201,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Get Gtm Entity"
     },
     {
       "_meta": {
@@ -1209,7 +1231,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Get Gtm Workspace Status"
     },
     {
       "_meta": {
@@ -1276,7 +1299,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Get Keyword Historical Metrics"
     },
     {
       "_meta": {
@@ -1305,7 +1329,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Get Resource Metadata"
     },
     {
       "_meta": {
@@ -1339,7 +1364,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Inspect Url"
     },
     {
       "_meta": {
@@ -1350,7 +1376,7 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Returns ids of customers directly accessible by the user authenticating the call.\n\nUse this tool first to discover available customer IDs if the user hasn't\nprovided one. Most other tools require a valid customer ID as input.\n\nReturns:\n    List[str]: A list of customer IDs.",
+      "description": "Returns ids of customers directly accessible by the user authenticating the call.\n\nUse this tool first to discover available customer IDs if the user hasn't\nprovided one. Most other tools require a valid customer ID as input.\n\nThe reply is a list of customer IDs as strings.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1371,7 +1397,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Accessible Customers"
     },
     {
       "_meta": {
@@ -1382,7 +1409,7 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Lists all GA4 accounts and properties the user has access to.\n\nReturns:\n    List of dicts with keys: account_id, account_name, property_id,\n    property_name, time_zone, currency_code.",
+      "description": "Lists all GA4 accounts and properties the user has access to.\n\nThe reply is a list of dicts with keys: account_id, account_name,\nproperty_id, property_name, time_zone, currency_code.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1404,7 +1431,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Ga4 Properties"
     },
     {
       "_meta": {
@@ -1415,7 +1443,7 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Lists all sites the authenticated user has in Google Search Console.\n\nReturns:\n    List of dicts with keys: siteUrl, permissionLevel.",
+      "description": "Lists all sites the authenticated user has in Google Search Console.\n\nThe reply is a list of dicts with keys: siteUrl, permissionLevel.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1437,7 +1465,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Gsc Sites"
     },
     {
       "_meta": {
@@ -1448,7 +1477,7 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Lists GTM accounts and the containers in each of them.\n\nStart here: the 'path' values in the reply (accounts/123 and\naccounts/123/containers/456) are what every other GTM tool takes as\ninput. The container's publicId is the GTM-XXXXXXX id seen in the site's\nsource code.\n\nReturns:\n    List of account dicts, each with 'containers' holding that account's\n    containers (path, publicId, name, usageContext).",
+      "description": "Lists GTM accounts and the containers in each of them.\n\nStart here: the 'path' values in the reply (accounts/123 and\naccounts/123/containers/456) are what every other GTM tool takes as\ninput. The container's publicId is the GTM-XXXXXXX id seen in the site's\nsource code.\n\nThe reply is a list of account dicts, each with 'containers' holding\nthat account's containers (path, publicId, name, usageContext).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1470,7 +1499,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Gtm Containers"
     },
     {
       "_meta": {
@@ -1516,7 +1546,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Gtm Entities"
     },
     {
       "_meta": {
@@ -1550,7 +1581,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "List Gtm Versions"
     },
     {
       "_meta": {
@@ -1591,7 +1623,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "List Gtm Workspaces"
     },
     {
       "_meta": {
@@ -1636,7 +1669,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Mutate Google Ads"
     },
     {
       "_meta": {
@@ -1662,7 +1696,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Publish Gtm Version"
     },
     {
       "_meta": {
@@ -1733,7 +1768,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Query Search Analytics"
     },
     {
       "_meta": {
@@ -1772,7 +1808,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Remove Criteria"
     },
     {
       "_meta": {
@@ -1835,7 +1872,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Run Ga4 Realtime Report"
     },
     {
       "_meta": {
@@ -1948,7 +1986,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Run Ga4 Report"
     },
     {
       "_meta": {
@@ -2017,7 +2056,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Search"
     },
     {
       "_meta": {
@@ -2061,7 +2101,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Update Asset Group Status"
     },
     {
       "_meta": {
@@ -2125,7 +2166,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Update Campaign"
     },
     {
       "_meta": {
@@ -2184,7 +2226,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Update Campaign Bidding"
     },
     {
       "_meta": {
@@ -2248,7 +2291,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Update Campaign Budget"
     },
     {
       "_meta": {
@@ -2292,7 +2336,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Update Campaign Status"
     },
     {
       "_meta": {
@@ -2381,7 +2426,8 @@
         ],
         "type": "object",
         "x-fastmcp-wrap-result": true
-      }
+      },
+      "title": "Update Conversion Action"
     },
     {
       "_meta": {
@@ -2418,7 +2464,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Update Gtm Entity"
     },
     {
       "_meta": {
@@ -2458,7 +2505,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Upload Conversion Adjustments"
     },
     {
       "_meta": {
@@ -2498,7 +2546,8 @@
       "outputSchema": {
         "additionalProperties": true,
         "type": "object"
-      }
+      },
+      "title": "Upload Offline Conversions"
     }
   ]
 }

@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Google Ads API references moved from v24 to v26; `google-ads>=35.2.0`.
+- `fastmcp>=4.1.3`, the major version production already runs.
+- Deployment docs now describe the Hetzner VPS (`/srv/mcp` Docker Compose
+  stack). `cloudbuild.yaml` and the Cloud Run instructions are removed.
+- Smoke-test golden files regenerated on FastMCP 4: tools now carry a
+  generated `title`.
+
+### Fixed
+- `list_accessible_customers`, `list_ga4_properties`, `list_gsc_sites` and
+  `list_gtm_containers` lost the description of their reply under FastMCP 4,
+  which drops a trailing `Returns:` docstring section. The text is now a
+  plain sentence.
+- Removed `readOnlyHint` / `idempotentHint` from the four resources: they are
+  tool annotations, not resource annotations, and FastMCP 4 discards them.
+
 ## [0.5.0] - 2026-08-28
 
 ### Added

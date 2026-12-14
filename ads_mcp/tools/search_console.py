@@ -29,8 +29,7 @@ def _raise_gsc_error(ex):
 def list_gsc_sites() -> List[Dict[str, Any]]:
     """Lists all sites the authenticated user has in Google Search Console.
 
-    Returns:
-        List of dicts with keys: siteUrl, permissionLevel.
+    The reply is a list of dicts with keys: siteUrl, permissionLevel.
     """
     try:
         from googleapiclient.errors import HttpError
