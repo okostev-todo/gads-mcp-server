@@ -35,6 +35,9 @@ def start_server_process() -> subprocess.Popen:
         stderr=sys.stderr,
         env=env,
         text=True,
+        # The server writes UTF-8; without this Windows decodes its output
+        # with the ANSI code page and corrupts non-ASCII characters.
+        encoding="utf-8",
         bufsize=0,  # Unbuffered
     )
 

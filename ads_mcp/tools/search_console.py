@@ -33,6 +33,7 @@ def list_gsc_sites() -> List[Dict[str, Any]]:
     """
     try:
         from googleapiclient.errors import HttpError
+
         resp = utils.get_gsc_service().sites().list().execute()
         return resp.get("siteEntry", [])
     except HttpError as ex:

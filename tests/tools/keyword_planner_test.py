@@ -198,13 +198,19 @@ class TestKeywordPlanner(unittest.TestCase):
         mock_service.generate_keyword_historical_metrics.assert_called_once()
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["text"], "running shoes")
-        self.assertEqual(results[0]["close_variants"], ["running shoe", "run shoes"])
+        self.assertEqual(
+            results[0]["close_variants"], ["running shoe", "run shoes"]
+        )
         self.assertEqual(results[0]["avg_monthly_searches"], 3000)
         self.assertEqual(results[0]["competition"], "MEDIUM")
         self.assertEqual(len(results[0]["monthly_search_volumes"]), 1)
         self.assertEqual(results[0]["monthly_search_volumes"][0]["year"], 2026)
-        self.assertEqual(results[0]["monthly_search_volumes"][0]["month"], "JANUARY")
-        self.assertEqual(results[0]["monthly_search_volumes"][0]["monthly_searches"], 3200)
+        self.assertEqual(
+            results[0]["monthly_search_volumes"][0]["month"], "JANUARY"
+        )
+        self.assertEqual(
+            results[0]["monthly_search_volumes"][0]["monthly_searches"], 3200
+        )
 
     @patch("ads_mcp.utils.get_googleads_service")
     @patch("ads_mcp.utils.get_googleads_client")

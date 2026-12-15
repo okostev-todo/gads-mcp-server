@@ -14,6 +14,7 @@
 
 """Tools for exposing the API Search method to the MCP server."""
 
+import inspect
 from typing import Any, Dict, List
 from ads_mcp.coordinator import mcp
 from fastmcp.tools import Tool
@@ -137,7 +138,16 @@ def _search_tool_description() -> str:
 # runtime. Uses the `add_tool` method instead of an annnotation since `add_tool`
 # provides the flexibility needed to generate the description while also
 # including the `search` method's docstring.
-search.__doc__ = _search_tool_description()
+#
+# The docstring is dedented first and the description is passed explicitly:
+# Python 3.13 strips docstring indentation at compile time and older versions
+# do not, and FastMCP 4 cuts a docstring-derived description at "Args:". Left
+# to the docstring, the tool lost its hints and resource list on 3.13.
+search.__doc__ = inspect.cleandoc(search.__doc__)
 mcp.add_tool(
-    Tool.from_function(search, annotations=ToolAnnotations(readOnlyHint=True))
+    Tool.from_function(
+        search,
+        description=_search_tool_description(),
+        annotations=ToolAnnotations(readOnlyHint=True),
+    )
 )
